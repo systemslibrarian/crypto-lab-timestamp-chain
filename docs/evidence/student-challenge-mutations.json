@@ -1,0 +1,273 @@
+{
+  "recordedAt": "2026-12-31T15:50:33.189Z",
+  "baselinePassed": 7,
+  "baselineBuildPassed": true,
+  "baselineBundle": {
+    "file": "challenge-kit-DuxS7pdf.js index-W3zGI17u.js runtime-BFoDigyS.js student-challenge-zHdReHbq.js",
+    "sha256": "8b02cacdd236f7eed47e16c912eb8908749ca22a1d658b3eaf74af748a1a749c"
+  },
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/challenge/stamp-game.ts": "9b0ea6a4d8e871a84ac58972aa48fba0ce68f9b3f3b9dd849e72098715be13fd"
+  },
+  "testsSha256": {
+    "src/challenge/stamp-game.test.ts": "fa3826e25ff9ad12bf6a229b27acee03664003a98abf894945b79a5ab22694c2",
+    "src/challenge/fixtures.test.ts": "9d0076d36996f7003dac36e8999d2ccb9af16d6fe87602013f3cd691ab39b0fd"
+  },
+  "runnerSha256": "69daf2e9243932b38948f5c5076ef212d89f703845cdb2d8c3ce7945c10b3ba8",
+  "sharedRunner": {
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
+  },
+  "mutations": [
+    {
+      "name": "inverted scorer",
+      "owner": "The time-stamp Challenge the birthday program wins exactly as predicted: toy16 1, toy24 1, renewed 0, sha256 0",
+      "failureMessages": [
+        "AssertionError: toy16: expected false to be true // Object.is equality\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:22:95\n    at async file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: the real verifier gives every recorded outcome",
+        "The time-stamp Challenge the renewed record refuses even a Toy-16 collision, and says why"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-DtD_NuKW.js runtime-BFoDigyS.js student-challenge-DQChgUUc.js",
+        "sha256": "900ead639b54ed5c78ffbd675962e60d64434b168698ace8ce8b2183a5b6d836"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "3c82a99a663854d2ebd5eb12b1f97b1aa31b87e6c4446e1dcc7e81a297c201a3"
+      },
+      "killed": true
+    },
+    {
+      "name": "the stamped document counted as a win",
+      "owner": "The time-stamp Challenge fails closed: a second stamp, a non-string, an answer before stamping, the same document, a malformed answer",
+      "failureMessages": [
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:68:64\n    at async file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: the real verifier gives every recorded outcome"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-Dd-7uPvT.js runtime-BFoDigyS.js student-challenge-6tOdve7z.js",
+        "sha256": "e3c62bb49d17c7ed16055cc652bde4a3323f0cc9efb454e4f6dacdb884469199"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "14d264aa5ae84fcef4fe9ced75637f1284456ff68fc465a833491fb91497a29e"
+      },
+      "killed": true
+    },
+    {
+      "name": "renewal skipped",
+      "owner": "The time-stamp Challenge the renewed record refuses even a Toy-16 collision, and says why",
+      "failureMessages": [
+        "AssertionError: expected 'toy16 was already weak at 2036-01-01 …' to be 'archive timestamp 2 (hash-tree-renewa…' // Object.is equality\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:30:22\n    at async file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The time-stamp Challenge the view names the hash, the imprint, the time and the renewals"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-BcXUnKRX.js runtime-BFoDigyS.js student-challenge-DZRYLyLB.js",
+        "sha256": "8fda497cdc7155d36828df24c2d3338083fe052c91073399d3f57d02d17bd5ed"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "56f90b779fc12d591547c301b4d4b0e1b3877517aa9e59bc2dbe247e151a22db"
+      },
+      "killed": true
+    },
+    {
+      "name": "renewed record checked on its first token alone",
+      "owner": "The time-stamp Challenge the birthday program wins exactly as predicted: toy16 1, toy24 1, renewed 0, sha256 0",
+      "failureMessages": [
+        "AssertionError: renewed: expected true to be false // Object.is equality\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:22:95\n    at async file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: the real verifier gives every recorded outcome",
+        "The time-stamp Challenge the renewed record refuses even a Toy-16 collision, and says why"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-BecCF1H1.js runtime-BFoDigyS.js student-challenge-CaipHyqM.js",
+        "sha256": "350be0980af05f78e6dcfac648687be3fc90a944d62588a7f26a874a9542b560"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "b1cf33a0f6b7444dd3bba103dfdb0d1977867c987e3b010f3f435b3a9e1c4a31"
+      },
+      "killed": true
+    },
+    {
+      "name": "token signs the wrong digest",
+      "owner": "The time-stamp Challenge the birthday program wins exactly as predicted: toy16 1, toy24 1, renewed 0, sha256 0",
+      "failureMessages": [
+        "AssertionError: toy16: expected false to be true // Object.is equality\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:22:95\n    at async file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: the real verifier gives every recorded outcome",
+        "The time-stamp Challenge the renewed record refuses even a Toy-16 collision, and says why",
+        "The time-stamp Challenge the view names the hash, the imprint, the time and the renewals"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-CoEeRoW4.js runtime-BFoDigyS.js student-challenge-DGgKzP6X.js",
+        "sha256": "c7fed4c6480a4415bb36ddd1da7fa9100c5dcaf42c6bd8251aa4ac1a32725c49"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "bb97eca3031f70bef9593cd86a646dd810d88e0057b72612d18ba68a4d2e0b02"
+      },
+      "killed": true
+    },
+    {
+      "name": "nonce not the drawn bytes",
+      "owner": "The time-stamp Challenge the view names the hash, the imprint, the time and the renewals",
+      "failureMessages": [
+        "AssertionError: expected { hashAlgorithm: 'toy16', …(6) } to match object { hashAlgorithm: 'toy16', …(4) }\n(2 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1737:25)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-DTbajwnK.js runtime-BFoDigyS.js student-challenge-H0Slgnlf.js",
+        "sha256": "e4e4d63ae4a1148646d25bace5d0f7bf942812530ab71dfad60f287fb59335bf"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "b414a60073ee37aab8c6c36d6ca9e9b531b7b9d5dd1826c60f79ecdf25653632"
+      },
+      "killed": true
+    },
+    {
+      "name": "second stamp permitted",
+      "owner": "The time-stamp Challenge fails closed: a second stamp, a non-string, an answer before stamping, the same document, a malformed answer",
+      "failureMessages": [
+        "Error: promise resolved \"{ hashAlgorithm: 'toy16', …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1696:22)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:53:39\n    at async "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-BoTllnDn.js runtime-BFoDigyS.js student-challenge-DoJQrI6o.js",
+        "sha256": "ed4dd5d2554784614a8a1ccc8c0c418561b3228e7aee71499f467967071f80d9"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "e783b13fb2ca218aae3fee21c47cc9d95f2d0cc49bccd143176aff89f459ef8f"
+      },
+      "killed": true
+    },
+    {
+      "name": "length cap off by one",
+      "owner": "The time-stamp Challenge fails closed: a second stamp, a non-string, an answer before stamping, the same document, a malformed answer",
+      "failureMessages": [
+        "Error: promise resolved \"{ hashAlgorithm: 'toy16', …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1696:22)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:57:41\n    at async "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-CG78BOSa.js runtime-BFoDigyS.js student-challenge-uPYBC2HJ.js",
+        "sha256": "86c910218223d5d075fddc3db8cedae5ff7da8a0b7844f2968f2e88d64141710"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "792a5bf787281666f0e285daa8121d24a5aea53c5b6f047ee8c7cbb9d02e676f"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "The time-stamp Challenge fails closed: a second stamp, a non-string, an answer before stamping, the same document, a malformed answer",
+      "failureMessages": [
+        "Error: promise resolved \"{ won: false, title: 'Refused', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1696:22)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:54:46\n    at "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-DxcoFVwE.js runtime-BFoDigyS.js student-challenge-D824-ltv.js",
+        "sha256": "d93e28c307193b9e19e0cfa07ff0eaeb4cd387eaec106e0bdaf7f043526e8bca"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "c25f1b488f31a92f1692d13bd3a5ee92c37a1fbac6065d7c8a37c7d5159375ce"
+      },
+      "killed": true
+    },
+    {
+      "name": "any answer accepted",
+      "owner": "The time-stamp Challenge fails closed: a second stamp, a non-string, an answer before stamping, the same document, a malformed answer",
+      "failureMessages": [
+        "Error: promise resolved \"{ won: false, title: 'Refused', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1696:22)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:64:43\n    at "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-CjCIIAdd.js runtime-BFoDigyS.js student-challenge-E6DElFQF.js",
+        "sha256": "d25d739c0c78e1b237f1f58ab119a2305b32652f004ac245257ac37353c4c7fe"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "a6398386bd5f8cfabd5dd5b62f19768b087d0b85d67dd008f84b3baf1e1edb09"
+      },
+      "killed": true
+    },
+    {
+      "name": "answer before stamping accepted",
+      "owner": "The time-stamp Challenge fails closed: a second stamp, a non-string, an answer before stamping, the same document, a malformed answer",
+      "failureMessages": [
+        "Error: promise resolved \"{ won: false, title: 'Refused', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-timestamp-chain/node_modules/chai/index.js:1696:22)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:60:50\n    at "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-BjGG3xjs.js runtime-BFoDigyS.js student-challenge-ziy4-Wx7.js",
+        "sha256": "167e0279c4610b47a22bece0bba7d6b41d60e205c140549bee5bad91928c04ee"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "da066bca84247b3460a81d2415a7f53a0bd099234d53babe32e24e596592d0fb"
+      },
+      "killed": true
+    },
+    {
+      "name": "secrets not from crypto randomness",
+      "owner": "The time-stamp Challenge draws exactly 16 random bytes per game, used as the nonce, and refuses a bad random source",
+      "failureMessages": [
+        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:74:79)\n    at createStampGame (/tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.ts:80:26)\n    at /tmp/timestamp-chain-challenge-mutations-on2RAw/src/challenge/stamp-game.test.ts:74:11\n    at file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-timestamp-chain/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    a"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-DuxS7pdf.js index-C4pWaNAw.js runtime-BFoDigyS.js student-challenge-CbQHVAl0.js",
+        "sha256": "aa0c957076eea5e04042e984d4b5700b250473b028e70a897a707644b41b12bc"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/stamp-game.ts": "55950e785addddea7954369b694270ec50644a469807bc7b5aa0eadea713fe0a"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 7,
+  "restoredBundle": {
+    "file": "challenge-kit-DuxS7pdf.js index-W3zGI17u.js runtime-BFoDigyS.js student-challenge-zHdReHbq.js",
+    "sha256": "8b02cacdd236f7eed47e16c912eb8908749ca22a1d658b3eaf74af748a1a749c"
+  },
+  "restored": true,
+  "allKilled": true
+}

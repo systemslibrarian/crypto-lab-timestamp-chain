@@ -1,0 +1,58 @@
+[
+  {
+    "label": "The founding paper",
+    "citation": "Stuart Haber and W. Scott Stornetta, “How to Time-Stamp a Digital Document,” Journal of Cryptology 3(2), 1991, pp. 99–111.",
+    "doi": "10.1007/BF00196791",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "A linked log: Proposes two ways to keep a time-stamping service from backdating: linking, in which each certificate hashes in the one issued before it, so that changing one means changing every later one; and distributed trust, in which witnesses chosen at random sign the document’s hash. A time-stamp token: Has the client send only a hash of its document, so the service never sees the content. Challenge: Rests the scheme on a collision-resistant hash: a client who can find two documents with one hash can stamp one and later claim the other."
+  },
+  {
+    "label": "Rounds, trees and renewal",
+    "citation": "Dave Bayer, Stuart Haber and W. Scott Stornetta, “Improving the Efficiency and Reliability of Digital Time-Stamping,” in Sequences II: Methods in Communication, Security, and Computer Science, Springer, 1993, pp. 329–334.",
+    "doi": "10.1007/978-1-4613-9323-8_24",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Catching backdating: Proposes building each round’s requests into a tree and fixing only its root, so that a certificate is a short path to a value settled when the round closed. Renewing evidence: Proposes renewing a time-stamp before its hash or signature can be broken, by time-stamping the document together with its old certificate under a newer algorithm."
+  },
+  {
+    "label": "Accountable time-stamping",
+    "citation": "Ahto Buldas, Peeter Laud, Helger Lipmaa and Jan Villemson, “Time-Stamping with Binary Linking Schemes,” CRYPTO 1998, LNCS 1462, pp. 486–501.",
+    "doi": "10.1007/BFb0055749",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "A linked log: Linking schemes in which the order of any two time-stamps can be checked with a certificate of logarithmic size, so that the service is held to account rather than trusted. Catching backdating: The aim this exhibit shares: a service that would be caught backdating need not be trusted not to."
+  },
+  {
+    "label": "The token standard",
+    "citation": "Carlisle Adams, Pat Cain, Denis Pinkas and Robert Zuccherato, “Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP),” RFC 3161, August 2001.",
+    "doi": "10.17487/RFC3161",
+    "catalogId": "CL38142",
+    "checkedUtc": "2026-12-31",
+    "note": "A time-stamp token: Section 2.4.1: the request carries a hash of the document, not the document, and an optional nonce. Section 2.4.2 defines TSTInfo, whose fields this token keeps: version, policy, messageImprint, serialNumber, genTime, nonce and tsa. Section 2.1 requires the TSA to time-stamp only a hash, and not to examine it beyond checking its length. Every outcome stamped: A token states when one hash was stamped; nothing in it records what else the same requester had stamped. Challenge: The token vouches for the hash the requester sent, so it vouches equally for any document with the same hash under the named algorithm."
+  },
+  {
+    "label": "Long-term evidence",
+    "citation": "Tobias Gondrom, Ralf Brandner and Ulrich Pordesch, “Evidence Record Syntax (ERS),” RFC 4998, August 2007.",
+    "doi": "10.17487/RFC4998",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Renewing evidence: Section 5.2 defines the two renewals this exhibit runs: a timestamp renewal, before the TSA’s key or signature algorithm weakens, and a hash-tree renewal over the data and the earlier evidence, before the hash algorithm weakens. Section 5.3 requires each archive timestamp to be valid at the time the next one was made. Challenge: A hash-tree renewal with a stronger hash over the data itself, made before the old hash weakens, is what the renewed exercise checks."
+  },
+  {
+    "label": "Merkle tree hashing",
+    "citation": "Ben Laurie, Adam Langley and Emilia Kasper, “Certificate Transparency,” RFC 6962, June 2013.",
+    "doi": "10.17487/RFC6962",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Catching backdating: Section 2.1: the Merkle Tree Hash this exhibit uses, with a 0x00 prefix for leaves and 0x01 for interior nodes, and the audit paths that prove a leaf is in a tree."
+  },
+  {
+    "label": "Predicting with a hash",
+    "citation": "John Kelsey and Tadayoshi Kohno, “Herding Hash Functions and the Nostradamus Attack,” EUROCRYPT 2006, LNCS 4004, pp. 183–200.",
+    "doi": "10.1007/11761679_12",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Every outcome stamped: The Nostradamus attack: commit to one hash before an event, then afterwards herd any chosen message to it, for an iterated n-bit hash at a cost well below a second-preimage search. This exhibit needs no attack at all: an honest TSA and eight requests do the same job."
+  }
+]

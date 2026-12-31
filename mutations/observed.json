@@ -1,0 +1,185 @@
+{
+  "ranAt": "2026-12-31T16:00:37.026Z",
+  "baselineBundle": "856e38ee4604b276548313deda95c734",
+  "restoredBundleMatches": true,
+  "killed": 16,
+  "total": 16,
+  "records": [
+    {
+      "id": "M01",
+      "what": "the log check ignores dates: an entry dated before its predecessor passes",
+      "file": "src/stamp/linking.ts",
+      "owner": "npx vitest run -t \"the honest log verifies against its publication\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Linked log (Haber–Stornetta) > the honest log verifies against its publication; each tamper is caught, and where"
+    },
+    {
+      "id": "M02",
+      "what": "the log check never compares with the publication: a relinked log passes",
+      "file": "src/stamp/linking.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the linked log: every link recomputed with node:crypto\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:46:3 › displayed claims › the linked log: every link recomputed with node:crypto; each forgery caught by the check the page names (5.5s)"
+    },
+    {
+      "id": "M03",
+      "what": "the token check ignores the imprint: any document passes",
+      "file": "src/stamp/tsa.ts",
+      "owner": "npx vitest run -t \"each check refuses its own case\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Time-stamp tokens > each check refuses its own case: altered document, replay, edited time, untrusted TSA"
+    },
+    {
+      "id": "M04",
+      "what": "the nonce is not compared: a replayed token passes",
+      "file": "src/stamp/tsa.ts",
+      "owner": "npx vitest run -t \"each check refuses its own case\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Time-stamp tokens > each check refuses its own case: altered document, replay, edited time, untrusted TSA"
+    },
+    {
+      "id": "M05",
+      "what": "the signature is not verified: an edited genTime passes",
+      "file": "src/stamp/tsa.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the token: signature, imprint and nonce re-verified\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:95:3 › displayed claims › the token: signature, imprint and nonce re-verified with node:crypto for all five cases, and a live edit refused (5.5s)"
+    },
+    {
+      "id": "M06",
+      "what": "the round is not checked against genTime: a token batched honestly into a later round passes",
+      "file": "src/stamp/tsa.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"backdating: every backdated token is validly signed\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › backdating: every backdated token is validly signed; none reaches the round root RFC 6962 hashing gives (5.5s)"
+    },
+    {
+      "id": "M07",
+      "what": "inclusion is not checked: any token claiming a published round passes",
+      "file": "src/stamp/tsa.ts",
+      "owner": "npx vitest run -t \"a signature alone accepts every backdated token\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Catching backdating > a signature alone accepts every backdated token; published round roots refuse all three"
+    },
+    {
+      "id": "M08",
+      "what": "leaves hashed with the interior-node prefix (RFC 6962 domain separation lost)",
+      "file": "src/stamp/merkle.ts",
+      "owner": "npx vitest run -t \"roots match a hand computation with node:crypto\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Merkle trees (RFC 6962) > roots match a hand computation with node:crypto, and every audit path climbs to the root"
+    },
+    {
+      "id": "M09",
+      "what": "evidence ignores when a hash was declared weak: renewing late still counts",
+      "file": "src/stamp/evidence.ts",
+      "owner": "npx vitest run -t \"renewed late or never\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Evidence renewal (RFC 4998) > renewed late or never, the evidence is lost for the genuine deed too"
+    },
+    {
+      "id": "M10",
+      "what": "evidence does not check what a renewal covers: the forged deed passes the record (shown on the page)",
+      "file": "src/stamp/evidence.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"renewal: the Toy-16 second preimage is real\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:161:3 › displayed claims › renewal: the Toy-16 second preimage is real, and the evidence rule decides each plan as RFC 4998 §5.3 does (6.1s)"
+    },
+    {
+      "id": "M11",
+      "what": "evidence ignores TSA key expiry",
+      "file": "src/stamp/evidence.ts",
+      "owner": "npx vitest run -t \"a record whose last timestamp outlives its TSA key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Evidence renewal (RFC 4998) > a record whose last timestamp outlives its TSA key is refused for the key, though every hash is sound"
+    },
+    {
+      "id": "M13",
+      "what": "a toy hash keeps one hex digit too many",
+      "file": "src/stamp/hash.ts",
+      "owner": "npx vitest run -t \"toy hashes are SHA-256 cut to 16 or 24 bits\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Hashes > toy hashes are SHA-256 cut to 16 or 24 bits; collisions and second preimages are found and are real"
+    },
+    {
+      "id": "M14",
+      "what": "the token card shows an imprint the token does not carry (display)",
+      "file": "src/ui/tokenPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the token: signature, imprint and nonce re-verified\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:95:3 › displayed claims › the token: signature, imprint and nonce re-verified with node:crypto for all five cases, and a live edit refused (5.5s)"
+    },
+    {
+      "id": "M15",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/outcomesPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every check passes on a prediction stamped ten hours before kick-off\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:207:3 › displayed claims › the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight (5.6s)"
+    },
+    {
+      "id": "M16",
+      "what": "a check inside the fixture not enforced: the before-the-event check (§4.1d bite, assertion 2)",
+      "file": "src/stamp/tsa.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: every check passes on a prediction stamped ten hours before kick-off\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:207:3 › displayed claims › the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight (5.6s)"
+    },
+    {
+      "id": "M12",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (1.6s)"
+    }
+  ]
+}

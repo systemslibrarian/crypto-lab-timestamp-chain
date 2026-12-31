@@ -1,0 +1,139 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex with the cited title, authors, year and pages. RFC 3161 is in the Master Catalog (CL38142); the other six are not. Section numbers cited for RFC 3161 (2.1, 2.4.1, 2.4.2), RFC 4998 (5.2, 5.3) and RFC 6962 (2.1) were checked against the RFC Editor's published text. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1007/BF00196791",
+      "title": "How to time-stamp a digital document",
+      "authors": [
+        "Stuart Haber",
+        "W. Scott Stornetta"
+      ],
+      "year": 1991,
+      "openalexId": "W1997911919",
+      "venue": "Journal of Cryptology",
+      "pages": "99-111",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the publisher's abstract; no section numbers are cited.",
+      "citation": "Stuart Haber and W. Scott Stornetta, “How to Time-Stamp a Digital Document,” Journal of Cryptology 3(2), 1991, pp. 99–111.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF00196791",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-1-4613-9323-8_24",
+      "title": "Improving the Efficiency and Reliability of Digital Time-Stamping",
+      "authors": [
+        "Dave Bayer",
+        "Stuart Haber",
+        "W. Scott Stornetta"
+      ],
+      "year": 1993,
+      "openalexId": "W1572490578",
+      "venue": "Springer eBooks",
+      "pages": "329-334",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the publisher's abstract; no section numbers are cited.",
+      "citation": "Dave Bayer, Stuart Haber and W. Scott Stornetta, “Improving the Efficiency and Reliability of Digital Time-Stamping,” in Sequences II: Methods in Communication, Security, and Computer Science, Springer, 1993, pp. 329–334.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-1-4613-9323-8_24",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/BFb0055749",
+      "title": "Time-stamping with binary linking schemes",
+      "authors": [
+        "Ahto Buldas",
+        "Peeter Laud",
+        "Helger Lipmaa",
+        "Jan Villemson"
+      ],
+      "year": 1998,
+      "openalexId": "W1488056159",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "486-501",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the publisher's abstract; no section numbers are cited.",
+      "citation": "Ahto Buldas, Peeter Laud, Helger Lipmaa and Jan Villemson, “Time-Stamping with Binary Linking Schemes,” CRYPTO 1998, LNCS 1462, pp. 486–501.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BFb0055749",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.17487/RFC3161",
+      "title": "Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)",
+      "authors": [
+        "Carlisle M. Adams",
+        "Patrick Cain",
+        "Denis Pinkas",
+        "Robert J. Zuccherato"
+      ],
+      "year": 2001,
+      "openalexId": "W1877684430",
+      "venue": "RFC Editor",
+      "pages": null,
+      "catalogId": "CL38142",
+      "catalogNote": "In the Master Catalog as CL38142.",
+      "abstractNote": "Section numbers cited were checked against the published RFC text.",
+      "citation": "Carlisle Adams, Pat Cain, Denis Pinkas and Robert Zuccherato, “Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP),” RFC 3161, August 2001.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC3161",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.17487/RFC4998",
+      "title": "Evidence Record Syntax (ERS)",
+      "authors": [
+        "Tobias Gondrom",
+        "Ralf Brandner",
+        "Ulrich Pordesch"
+      ],
+      "year": 2007,
+      "openalexId": "W2246480030",
+      "venue": "RFC Editor",
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Section numbers cited were checked against the published RFC text.",
+      "citation": "Tobias Gondrom, Ralf Brandner and Ulrich Pordesch, “Evidence Record Syntax (ERS),” RFC 4998, August 2007.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC4998",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.17487/RFC6962",
+      "title": "Certificate Transparency",
+      "authors": [
+        "Ben Laurie",
+        "A. Langley",
+        "E. Kasper"
+      ],
+      "year": 2013,
+      "openalexId": "W4233819588",
+      "venue": "RFC Editor",
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Section numbers cited were checked against the published RFC text.",
+      "citation": "Ben Laurie, Adam Langley and Emilia Kasper, “Certificate Transparency,” RFC 6962, June 2013.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC6962",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/11761679_12",
+      "title": "Herding Hash Functions and the Nostradamus Attack",
+      "authors": [
+        "John M. Kelsey",
+        "Tadayoshi Kohno"
+      ],
+      "year": 2006,
+      "openalexId": "W1567888865",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "183-200",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the publisher's abstract; no section numbers are cited.",
+      "citation": "John Kelsey and Tadayoshi Kohno, “Herding Hash Functions and the Nostradamus Attack,” EUROCRYPT 2006, LNCS 4004, pp. 183–200.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_12",
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script>
+      // Dark is the only theme. Pin it before first paint, and overwrite any
+      // 'light' a visitor stored back when the header carried a theme toggle.
+      (function () {
+        try {
+          localStorage.setItem('theme', 'dark');
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Trusted time-stamping in the browser: a Haber–Stornetta linked log, RFC 3161 tokens signed with real ECDSA P-256, backdating caught with published Merkle roots, RFC 4998 evidence renewal against a hash broken in the page, and what a time-stamp cannot prove."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Timestamp Chain — crypto-lab" />
+    <meta
+      property="og:description"
+      content="Forge a log, backdate a token, break a 16-bit hash and renew a deed before it breaks: how time-stamps prove a document existed by a time, and why they cannot prove a forecast."
+    />
+    <meta property="og:url" content="https://systemslibrarian.github.io/crypto-lab-timestamp-chain/" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%8F%B3</text></svg>"
+    />
+    <title>Timestamp Chain — crypto-lab</title>
+  </head>
+  <body>
+<style>
+  .cl-topbar{
+    /* The bar is always dark (#0b1512) regardless of page theme, so header
+       text must always be light. Mix each lab's --accent toward near-white so
+       the hue still tints the brand but contrast stays >=4.5:1 on the bar even
+       when a lab's accent is dark (e.g. a light-theme #1a56db). */
+    --cl-ink: color-mix(in srgb, var(--accent, #35d6bb) 60%, #eafff8);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.7rem clamp(.9rem,3vw,2rem);
+    background:#0b1512;
+    border-bottom:1px solid color-mix(in srgb, var(--accent, #35d6bb) 22%, transparent);
+    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    position:sticky;top:0;z-index:1000;
+  }
+  .cl-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+  .cl-badge{
+    flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;
+    border:1.5px solid var(--accent, #35d6bb);border-radius:10px;
+    color:var(--cl-ink);font-weight:700;font-size:.95rem;letter-spacing:.05em;
+  }
+  .cl-brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .cl-title{color:#eafff8;font-weight:700;font-size:1.05rem;letter-spacing:.12em}
+  .cl-sub{color:#5e8b80;font-size:.72rem;letter-spacing:.04em}
+  .cl-actions{display:flex;align-items:center;gap:.5rem}
+  .cl-btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.5rem .85rem;border-radius:10px;
+    /* WCAG 1.4.11. No fill, so this border is the whole control boundary, and
+       mixing the PAGE's --accent ties the ratio to each lab's palette: all 156
+       labs using this form fail, and for dark accents 3:1 is unreachable at any
+       mix percentage. --cl-ink already mixes toward the bar's near-white ink,
+       so mixing it is accent-independent. */
+    border:1px solid color-mix(in srgb, var(--cl-ink) 70%, transparent);
+    background:transparent;color:var(--cl-ink);cursor:pointer;
+    font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;text-decoration:none;transition:background .15s,border-color .15s,color .15s;
+  }
+  .cl-btn:hover{
+    background:color-mix(in srgb, var(--accent, #35d6bb) 14%, transparent);
+    border-color:var(--accent, #35d6bb);color:#eafff8;
+  }
+  .cl-btn svg{width:15px;height:15px}
+  .cl-icon{padding:.5rem .6rem;font-size:.95rem}
+  /* Skip-to-content link: first focusable element so keyboard users can bypass
+     this sticky header (WCAG 2.4.1). Hidden until focused. Fixed light-on-dark
+     pair (not --accent, which can be a dark hue on some labs) keeps contrast AA. */
+  .cl-skip-link{
+    position:absolute;left:.5rem;top:-3rem;z-index:1001;
+    padding:.55rem 1rem;border-radius:0 0 10px 10px;
+    background:#eafff8;color:#0b1512;
+    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    font-weight:700;font-size:.8rem;letter-spacing:.04em;text-decoration:none;
+    transition:top .15s ease;
+  }
+  .cl-skip-link:focus{top:0;outline:2px solid var(--accent,#35d6bb);outline-offset:2px;}
+  /* Dark is the only theme, so hide any in-page theme toggle a lab still
+     ships. The element stays in the DOM so the lab's theme JS keeps working. */
+  body :is(#theme-toggle,#themeToggle,.theme-toggle,.theme-toggle-btn,[data-theme-toggle]){display:none!important}
+  @media(max-width:560px){
+    .cl-sub{display:none}
+    .cl-btn span{display:none}
+    .cl-btn svg{margin:0}
+  }
+  /* cl-a11y-touch: WCAG 2.5.5 target size on touch pointers only, so the
+     bar keeps its density on desktop where a mouse is precise. */
+  @media (pointer: coarse){
+    /* Height is free -- it costs no horizontal room, so every touch target
+       gets the full 44px vertically. */
+    .cl-btn,.cl-icon{min-height:44px}
+  }
+  /* Width only where the bar can afford it. Below ~380px, three 44px-wide
+     buttons plus the brand overflow the viewport, and forcing horizontal
+     scroll would trade a 2.5.5 (AAA) gain for a 1.4.10 reflow failure.
+     The buttons stay ~31px wide there, comfortably over the 24px 2.5.8 (AA) floor. */
+  @media (pointer: coarse) and (min-width: 380px){
+    .cl-btn,.cl-icon{min-width:44px}
+  }
+</style>
+<a class="cl-skip-link" href="#app">Skip to content</a>
+<header class="cl-topbar" role="banner" aria-label="Crypto Lab">
+  <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
+    <span class="cl-badge">CL</span>
+    <span class="cl-brand-text">
+      <span class="cl-title">CRYPTO LAB</span>
+      <span class="cl-sub">systemslibrarian.dev</span>
+    </span>
+  </a>
+  <nav class="cl-actions" aria-label="Crypto Lab navigation">
+    <a class="cl-btn" href="https://crypto-lab.systemslibrarian.dev/" aria-label="Crypto Lab menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </a>
+    <a class="cl-btn" href="https://github.com/systemslibrarian/crypto-lab-timestamp-chain" target="_blank" rel="noopener" aria-label="View this project on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </nav>
+</header>
+<script>
+  (function () {
+    // A page may have only one banner landmark. This shared site header is it;
+    // demote any banner a lab also declared on its own page header (explicit
+    // role="banner", or an implicit <header> child of <body>) so landmarks stay unique.
+    function dedupeBanner() {
+      var bar = document.querySelector('.cl-topbar');
+      if (!bar) return;
+      document.querySelectorAll('[role="banner"]').forEach(function (el) {
+        if (el !== bar) el.setAttribute('role', 'group');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('header'), function (el) {
+        if (el === bar || el.hasAttribute('role')) return;
+        // <header> only implies banner when it is NOT scoped inside sectioning content.
+        // Checking closest() catches heroes nested in #app, which body.children missed.
+        if (el.closest('main, article, aside, nav, section')) return;
+        el.setAttribute('role', 'group');
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dedupeBanner);
+    else dedupeBanner();
+  })();
+</script>
+    <div id="app" tabindex="-1">
+      <div class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">Timestamp Chain</h1>
+          <p class="cl-hero-sub">Linked logs · RFC 3161 tokens · backdating · RFC 4998 evidence renewal</p>
+          <p class="cl-hero-desc">
+            How do you prove a document existed on a given day, without trusting whoever keeps the clock?
+            This lab builds a Haber–Stornetta linked log, issues time-stamp tokens with real ECDSA P-256
+            signatures, catches a bribed authority with published Merkle roots, breaks a 16-bit hash in
+            the page and renews a deed before the break — and shows the one thing every check misses.
+          </p>
+        </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">
+            Patents, contracts, lab notebooks, code-signing and long-term archives all lean on a date.
+            A signature says who; a time-stamp says when — and that claim has to survive dishonest clocks,
+            and keys and hash functions that age out over the decades a record is kept.
+          </p>
+        </aside>
+      </div>
+      <p class="challenge-callout">
+        <a href="#challenge">🎯 Challenge — get one document stamped and present another in Python →</a>
+      </p>
+      <nav class="tabs" aria-label="Exhibits">
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="Timestamp Chain exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-log" aria-selected="true" aria-controls="panel-log" data-panel="log"><span class="exhibit-strip-num" aria-hidden="true">01</span> A linked log</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-token" aria-selected="false" aria-controls="panel-token" data-panel="token" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> A time-stamp token</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-backdating" aria-selected="false" aria-controls="panel-backdating" data-panel="backdating" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Catching backdating</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-renewal" aria-selected="false" aria-controls="panel-renewal" data-panel="renewal" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Renewing evidence</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-outcomes" aria-selected="false" aria-controls="panel-outcomes" data-panel="outcomes" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Every outcome stamped</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</button>
+        </div>
+      </nav>
+      <main>
+        <section id="panel-log" class="panel" role="tabpanel" aria-labelledby="tab-log" tabindex="0"></section>
+        <section id="panel-token" class="panel" role="tabpanel" aria-labelledby="tab-token" tabindex="0" hidden></section>
+        <section id="panel-backdating" class="panel" role="tabpanel" aria-labelledby="tab-backdating" tabindex="0" hidden></section>
+        <section id="panel-renewal" class="panel" role="tabpanel" aria-labelledby="tab-renewal" tabindex="0" hidden></section>
+        <section id="panel-outcomes" class="panel" role="tabpanel" aria-labelledby="tab-outcomes" tabindex="0" hidden></section>
+        <section id="challenge" class="panel" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden></section>
+      </main>
+
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>The founding paper.</strong> Stuart Haber and W. Scott Stornetta, “How to Time-Stamp a Digital Document,” Journal of Cryptology 3(2), 1991, pp. 99–111. <a href="https://doi.org/10.1007/BF00196791" target="_blank" rel="noopener noreferrer">doi:10.1007/BF00196791</a>. A linked log: Proposes two ways to keep a time-stamping service from backdating: linking, in which each certificate hashes in the one issued before it, so that changing one means changing every later one; and distributed trust, in which witnesses chosen at random sign the document’s hash. A time-stamp token: Has the client send only a hash of its document, so the service never sees the content. Challenge: Rests the scheme on a collision-resistant hash: a client who can find two documents with one hash can stamp one and later claim the other.</li>
+      <li><strong>Rounds, trees and renewal.</strong> Dave Bayer, Stuart Haber and W. Scott Stornetta, “Improving the Efficiency and Reliability of Digital Time-Stamping,” in Sequences II: Methods in Communication, Security, and Computer Science, Springer, 1993, pp. 329–334. <a href="https://doi.org/10.1007/978-1-4613-9323-8_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-1-4613-9323-8_24</a>. Catching backdating: Proposes building each round’s requests into a tree and fixing only its root, so that a certificate is a short path to a value settled when the round closed. Renewing evidence: Proposes renewing a time-stamp before its hash or signature can be broken, by time-stamping the document together with its old certificate under a newer algorithm.</li>
+      <li><strong>Accountable time-stamping.</strong> Ahto Buldas, Peeter Laud, Helger Lipmaa and Jan Villemson, “Time-Stamping with Binary Linking Schemes,” CRYPTO 1998, LNCS 1462, pp. 486–501. <a href="https://doi.org/10.1007/BFb0055749" target="_blank" rel="noopener noreferrer">doi:10.1007/BFb0055749</a>. A linked log: Linking schemes in which the order of any two time-stamps can be checked with a certificate of logarithmic size, so that the service is held to account rather than trusted. Catching backdating: The aim this exhibit shares: a service that would be caught backdating need not be trusted not to.</li>
+      <li><strong>The token standard.</strong> Carlisle Adams, Pat Cain, Denis Pinkas and Robert Zuccherato, “Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP),” RFC 3161, August 2001. <a href="https://doi.org/10.17487/RFC3161" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC3161</a>. A time-stamp token: Section 2.4.1: the request carries a hash of the document, not the document, and an optional nonce. Section 2.4.2 defines TSTInfo, whose fields this token keeps: version, policy, messageImprint, serialNumber, genTime, nonce and tsa. Section 2.1 requires the TSA to time-stamp only a hash, and not to examine it beyond checking its length. Every outcome stamped: A token states when one hash was stamped; nothing in it records what else the same requester had stamped. Challenge: The token vouches for the hash the requester sent, so it vouches equally for any document with the same hash under the named algorithm.</li>
+      <li><strong>Long-term evidence.</strong> Tobias Gondrom, Ralf Brandner and Ulrich Pordesch, “Evidence Record Syntax (ERS),” RFC 4998, August 2007. <a href="https://doi.org/10.17487/RFC4998" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4998</a>. Renewing evidence: Section 5.2 defines the two renewals this exhibit runs: a timestamp renewal, before the TSA’s key or signature algorithm weakens, and a hash-tree renewal over the data and the earlier evidence, before the hash algorithm weakens. Section 5.3 requires each archive timestamp to be valid at the time the next one was made. Challenge: A hash-tree renewal with a stronger hash over the data itself, made before the old hash weakens, is what the renewed exercise checks.</li>
+      <li><strong>Merkle tree hashing.</strong> Ben Laurie, Adam Langley and Emilia Kasper, “Certificate Transparency,” RFC 6962, June 2013. <a href="https://doi.org/10.17487/RFC6962" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6962</a>. Catching backdating: Section 2.1: the Merkle Tree Hash this exhibit uses, with a 0x00 prefix for leaves and 0x01 for interior nodes, and the audit paths that prove a leaf is in a tree.</li>
+      <li><strong>Predicting with a hash.</strong> John Kelsey and Tadayoshi Kohno, “Herding Hash Functions and the Nostradamus Attack,” EUROCRYPT 2006, LNCS 4004, pp. 183–200. <a href="https://doi.org/10.1007/11761679_12" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_12</a>. Every outcome stamped: The Nostradamus attack: commit to one hash before an event, then afterwards herd any chosen message to it, for an iterated n-bit hash at a cost well below a second-preimage search. This exhibit needs no attack at all: an honest TSA and eight requests do the same job.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-hunt/">Hash Hunt</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/">Merkle Tree Proofs</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">Commit Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/">Collision Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pulse-chain/">Pulse Chain</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+{
+ "cases": [
+  {
+   "exercise": "toy16",
+   "stamped": "A deed.",
+   "presented": "A deed.",
+   "won": false
+  },
+  {
+   "exercise": "toy16",
+   "stamped": "A deed.",
+   "presented": "A different deed.",
+   "won": false
+  },
+  {
+   "exercise": "toy16",
+   "stamped": "Stamped 385",
+   "presented": "Presented 409",
+   "won": true
+  },
+  {
+   "exercise": "toy16",
+   "stamped": "Stamped 194",
+   "presented": "Presented 6328",
+   "won": true
+  },
+  {
+   "exercise": "toy16",
+   "stamped": "Ünïcödé: ☃",
+   "presented": "Ünïcödé: ☃ ",
+   "won": false
+  },
+  {
+   "exercise": "toy24",
+   "stamped": "A deed.",
+   "presented": "A deed.",
+   "won": false
+  },
+  {
+   "exercise": "toy24",
+   "stamped": "A deed.",
+   "presented": "A different deed.",
+   "won": false
+  },
+  {
+   "exercise": "toy24",
+   "stamped": "Stamped 385",
+   "presented": "Presented 409",
+   "won": false
+  },
+  {
+   "exercise": "toy24",
+   "stamped": "Stamped 194",
+   "presented": "Presented 6328",
+   "won": true
+  },
+  {
+   "exercise": "toy24",
+   "stamped": "Ünïcödé: ☃",
+   "presented": "Ünïcödé: ☃ ",
+   "won": false
+  },
+  {
+   "exercise": "renewed",
+   "stamped": "A deed.",
+   "presented": "A deed.",
+   "won": false
+  },
+  {
+   "exercise": "renewed",
+   "stamped": "A deed.",
+   "presented": "A different deed.",
+   "won": false
+  },
+  {
+   "exercise": "renewed",
+   "stamped": "Stamped 385",
+   "presented": "Presented 409",
+   "won": false
+  },
+  {
+   "exercise": "renewed",
+   "stamped": "Stamped 194",
+   "presented": "Presented 6328",
+   "won": false
+  },
+  {
+   "exercise": "renewed",
+   "stamped": "Ünïcödé: ☃",
+   "presented": "Ünïcödé: ☃ ",
+   "won": false
+  },
+  {
+   "exercise": "sha256",
+   "stamped": "A deed.",
+   "presented": "A deed.",
+   "won": false
+  },
+  {
+   "exercise": "sha256",
+   "stamped": "A deed.",
+   "presented": "A different deed.",
+   "won": false
+  },
+  {
+   "exercise": "sha256",
+   "stamped": "Stamped 385",
+   "presented": "Presented 409",
+   "won": false
+  },
+  {
+   "exercise": "sha256",
+   "stamped": "Stamped 194",
+   "presented": "Presented 6328",
+   "won": false
+  },
+  {
+   "exercise": "sha256",
+   "stamped": "Ünïcödé: ☃",
+   "presented": "Ünïcödé: ☃ ",
+   "won": false
+  }
+ ]
+}

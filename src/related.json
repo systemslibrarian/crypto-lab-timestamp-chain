@@ -1,0 +1,7 @@
+[
+  {"id": "hash-hunt", "title": "Hash Hunt"},
+  {"id": "merkle-proofs", "title": "Merkle Tree Proofs"},
+  {"id": "commit-gate", "title": "Commit Gate"},
+  {"id": "collision-vault", "title": "Collision Vault"},
+  {"id": "pulse-chain", "title": "Pulse Chain"}
+]
