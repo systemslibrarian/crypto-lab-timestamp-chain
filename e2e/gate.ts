@@ -682,9 +682,14 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('Renewal: on time, the record holds');
   await page.locator('#rn-out details.disclosure:not(.raw-data) > summary').click();
   await scanAt('Renewal: every check opened');
+  await page.locator('#rn-plan').selectOption('timestamp-only');
+  await expect(page.locator('#rn-out .verdict[data-verdict="evidence-lost"]')).toHaveCount(1, { timeout: 60_000 });
+  await scanAt('Renewal: only the time-stamp renewed, the binding lost');
   await page.locator('#rn-plan').selectOption('late');
   await expect(page.locator('#rn-out .verdict[data-verdict="evidence-lost"]')).toHaveCount(1, { timeout: 60_000 });
   await scanAt('Renewal: late, the record lost');
+  await page.locator('#rn-checklist > summary').click();
+  await scanAt('Renewal: the preservation checklist opened');
 
   // ── Every outcome stamped ───────────────────────────────────────────────
   await openTab(page, /Every outcome stamped/, '#panel-outcomes');

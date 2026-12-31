@@ -47,7 +47,24 @@ export function renderBackdatingPanel(root: HTMLElement): void {
       ),
       rawData('bd-raw', 'The tokens, published roots and TSA key as data', { document: PATENT, trustedKeys: Object.fromEntries(run.keys), published: Object.fromEntries(run.published), cases: run.rows.map((r) => ({ case: r.case, token: r.token })) }),
       verdict(fooledRoots === 0 ? 'pass' : 'alarm', `SIGNATURES ALONE ACCEPT ${fooledSig} OF 3 BACKDATED TOKENS; WITH THE PUBLISHED ROOTS, ${fooledRoots}.`),
-      note('caveat', 'The honest token passes both ways. What the roots add is not a better signature but a commitment the TSA made in public before the fact — the same move Haber and Stornetta made with the newspaper.'),
+      h('h3', {}, 'What each part of a token proves'),
+      h(
+        'div',
+        { class: 'table-wrap', role: 'region', 'aria-label': 'What each part of a token proves, and what it rests on', tabindex: '0' },
+        h(
+          'table',
+          { class: 'compare-table', id: 'bd-proves' },
+          h('caption', { class: 'sr-caption' }, 'Each part of a time-stamp, what it proves and what it rests on'),
+          h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Part'), h('th', { scope: 'col' }, 'Proves'), h('th', { scope: 'col' }, 'Rests on'))),
+          h('tbody', {},
+            h('tr', { 'data-part': 'gentime' }, h('th', { scope: 'row' }, 'Signed genTime'), h('td', {}, 'When the TSA says it stamped the hash, to the second'), h('td', {}, 'The TSA’s clock and honesty')),
+            h('tr', { 'data-part': 'root' }, h('th', { scope: 'row' }, 'Published round root'), h('td', {}, 'The hash existed before the root was published — an upper bound others witnessed'), h('td', {}, 'The publication itself, copied out of the TSA’s reach')),
+            h('tr', { 'data-part': 'imprint' }, h('th', { scope: 'row' }, 'Message imprint'), h('td', {}, 'Which document: any document with this hash'), h('td', {}, 'The hash staying collision- and second-preimage-resistant')),
+            h('tr', { 'data-part': 'limits' }, h('th', { scope: 'row' }, 'Not proved by any part'), h('td', {}, 'That genTime is exact within an open round; who wrote the document; that it is true; that it was the only one'), h('td', {}, '—')),
+          ),
+        ),
+      ),
+      note('caveat', 'The honest token passes both ways. What the roots add is not a better signature but a commitment the TSA made in public before the fact — the same move Haber and Stornetta made with the newspaper. They bound backdating to the round: an operator who backdates a token inside the round that is still open, by up to an hour here, is not caught.'),
     );
     out.querySelector('.verdict')?.setAttribute('data-verdict', fooledRoots === 0 ? 'backdating-caught' : 'backdating-missed');
   });

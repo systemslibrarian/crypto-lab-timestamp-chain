@@ -38,22 +38,29 @@ export interface LinkCheck { readonly index: number; readonly ok: boolean; reado
  * with what was published. Every entry's prev must also be the link before it.
  */
 export function verifyEntry(log: readonly LogEntry[], pubs: readonly Publication[], i: number): { ok: boolean; rows: LinkCheck[]; anchor?: Publication } {
+  if (!Number.isInteger(i) || i < 0 || i >= log.length) return { ok: false, rows: [{ index: i, ok: false, text: `entry ${i} is not in the log` }] };
   const anchor = pubs.find((p) => p.afterIndex >= i);
   const rows: LinkCheck[] = [];
   if (!anchor) return { ok: false, rows: [{ index: i, ok: false, text: 'no publication yet covers this entry' }] };
+  const at = anchor.time.slice(11, 16);
+  // The publication must cover entries the log actually has: a shorter log cannot be checked against it.
+  if (anchor.afterIndex >= log.length) return { ok: false, rows: [{ index: anchor.afterIndex, ok: false, text: `the publication at ${at} covers entry ${anchor.afterIndex}, which the log does not have` }], anchor };
   let prev = i === 0 ? GENESIS : log[i - 1].link;
   let ok = true;
-  for (let k = i; k <= anchor.afterIndex && k < log.length; k++) {
+  for (let k = i; k <= anchor.afterIndex; k++) {
     const e = log[k];
     const recomputed = linkOf(e.index, e.time, e.docHash, prev);
-    const good = e.prev === prev && recomputed === e.link;
-    rows.push({ index: k, ok: good, text: good ? `entry ${k}: link recomputes` : `entry ${k}: link does not recompute from the entry before it` });
+    const good = e.index === k && e.prev === prev && recomputed === e.link;
+    rows.push({ index: k, ok: good, text: good ? `entry ${k}: link recomputes` : e.index !== k ? `entry ${k} carries index ${e.index}` : `entry ${k}: link does not recompute from the entry before it` });
     const inOrder = k === 0 || Date.parse(log[k - 1].time) <= Date.parse(e.time);
     if (!inOrder) rows.push({ index: k, ok: false, text: `entry ${k} is dated ${e.time.slice(11, 16)}, before entry ${k - 1} at ${log[k - 1].time.slice(11, 16)}` });
-    ok &&= good && inOrder;
+    // A publication can only vouch for entries that existed when it was made.
+    const beforePub = Date.parse(e.time) <= Date.parse(anchor.time);
+    if (!beforePub) rows.push({ index: k, ok: false, text: `entry ${k} is dated ${e.time.slice(11, 16)}, after the publication at ${at} that covers it` });
+    ok &&= good && inOrder && beforePub;
     prev = recomputed;
   }
   const matches = prev === anchor.link;
-  rows.push({ index: anchor.afterIndex, ok: matches, text: matches ? `recomputed link matches the one published at ${anchor.time.slice(11, 16)}` : `recomputed link ${prev.slice(0, 12)}… differs from the one published at ${anchor.time.slice(11, 16)}, ${anchor.link.slice(0, 12)}…` });
+  rows.push({ index: anchor.afterIndex, ok: matches, text: matches ? `recomputed link matches the one published at ${at}` : `recomputed link ${prev.slice(0, 12)}… differs from the one published at ${at}, ${anchor.link.slice(0, 12)}…` });
   return { ok: ok && matches, rows, anchor };
 }

@@ -156,16 +156,24 @@ test.describe('displayed claims', () => {
       await expect(page.locator(`#bd-table tr[data-case="${c.case}"] td[data-verifier="roots"]`)).toHaveAttribute('data-accepted', String(out[c.case].roots === null));
     }
     await expect(page.locator('#bd-out .verdict')).toContainText('SIGNATURES ALONE ACCEPT 3 OF 3 BACKDATED TOKENS; WITH THE PUBLISHED ROOTS, 0.');
+    // What each part proves is stated, including the limit: backdating inside an open round is not caught.
+    expect(await page.locator('#bd-proves tbody tr').evaluateAll((n) => n.map((e) => (e as HTMLElement).dataset.part))).toEqual(['gentime', 'root', 'imprint', 'limits']);
+    await expect(page.locator('#bd-out')).toContainText('backdates a token inside the round that is still open, by up to an hour here, is not caught');
   });
 
   test('renewal: the Toy-16 second preimage is real, and the evidence rule decides each plan as RFC 4998 §5.3 does', async ({ page }) => {
     await boot(page, 'dark');
     await openTab(page, /Renewing evidence/);
     type Data = { deed: string; forged: string; chain: { kind: string; token: Token }[]; policy: { weakFrom: { toy16: string }; keyValidUntil: Record<string, string>; keys: Keys }; verifiedAt: string };
-    // The evidence rule, written out: each archive timestamp signed by a trusted key, covering what it must,
-    // with its hash not yet weak and its key not yet expired until the next one was made (or until now).
+    // The evidence rule, written out: a well-formed chain; each archive timestamp signed by a trusted key,
+    // covering what it must, with its hash not yet weak and its key not yet expired until the next one was
+    // made (or until now); and the hash binding the document sound until the next hash-tree renewal.
     const evidence = (d: Data, doc: string): string | null => {
       const atsHash = (t: Token): string => sha(canon(t));
+      const kinds = d.chain.map((a) => a.kind);
+      const times = d.chain.map((a) => Date.parse(a.token.tstInfo.genTime));
+      if (kinds[0] !== 'initial' || kinds.lastIndexOf('initial') !== 0) return 'structure';
+      if (times.some((t, i) => i > 0 && !(t > times[i - 1])) || times.at(-1)! > Date.parse(d.verifiedAt)) return 'structure';
       for (let i = 0; i < d.chain.length; i++) {
         const { kind, token } = d.chain[i];
         const alg = token.tstInfo.messageImprint.hashAlgorithm;
@@ -176,12 +184,18 @@ test.describe('displayed claims', () => {
         if (expected !== token.tstInfo.messageImprint.hashedMessage) return `${i + 1}-covers`;
         const until = i + 1 < d.chain.length ? d.chain[i + 1].token.tstInfo.genTime : d.verifiedAt;
         if (alg === 'toy16' && Date.parse(until) >= Date.parse(d.policy.weakFrom.toy16)) return `${i + 1}-algorithm`;
+        if (kind !== 'timestamp-renewal') {
+          const next = d.chain.slice(i + 1).find((a) => a.kind === 'hash-tree-renewal');
+          const bindUntil = next ? next.token.tstInfo.genTime : d.verifiedAt;
+          if (alg === 'toy16' && Date.parse(bindUntil) >= Date.parse(d.policy.weakFrom.toy16)) return `${i + 1}-binding`;
+        }
         if (!(Date.parse(until) < Date.parse(d.policy.keyValidUntil[token.keyid]))) return `${i + 1}-key`;
       }
       return null;
     };
     const expectations: [string, string | null, string | null, string][] = [
       ['on-time', null, '2-covers', 'evidence-holds'],
+      ['timestamp-only', '1-binding', '1-binding', 'evidence-lost'],
       ['late', '1-algorithm', '1-algorithm', 'evidence-lost'],
       ['never', '1-algorithm', '1-algorithm', 'evidence-lost'],
     ];
@@ -194,14 +208,20 @@ test.describe('displayed claims', () => {
       expect(toy(16, d.forged)).toBe(toy(16, d.deed));
       expect(sha(d.forged)).not.toBe(sha(d.deed));
       expect(d.forged.startsWith('Deed: plot 17 passes from Carol to Mallory')).toBe(true);
-      expect(d.chain.map((a) => a.kind)).toEqual(plan === 'never' ? ['initial'] : ['initial', 'hash-tree-renewal', 'timestamp-renewal']);
+      expect(d.chain.map((a) => a.kind)).toEqual(plan === 'never' ? ['initial'] : plan === 'timestamp-only' ? ['initial', 'timestamp-renewal'] : ['initial', 'hash-tree-renewal', 'timestamp-renewal']);
       expect([evidence(d, d.deed), evidence(d, d.forged)], plan).toEqual([genuine, forged]);
       await expect(page.locator('#rn-table tr[data-row="evidence-genuine"]')).toHaveAttribute('data-accepted', String(genuine === null));
       await expect(page.locator('#rn-table tr[data-row="evidence-forged"]')).toHaveAttribute('data-accepted', 'false');
       // The 2027 token alone, checked for signature and hash only, accepts the forgery whatever the plan.
       await expect(page.locator('#rn-table tr[data-row="naive-forged"]')).toHaveAttribute('data-accepted', 'true');
       await expect(page.locator('#rn-forgery [data-field="forged"]')).toContainText(d.forged);
+      // The legend names every event of the chain.
+      expect(await page.locator('#rn-legend li[data-kind]').evaluateAll((n) => n.map((e) => (e as HTMLElement).dataset.kind))).toEqual(d.chain.map((a) => a.kind));
     }
+    // The timestamp-only record fails on the binding alone: every token check passes.
+    await page.locator('#rn-plan').selectOption('timestamp-only');
+    await expect(page.locator('#rn-out .verdict[data-verdict="evidence-lost"]')).toContainText('the hash that binds the deed must be renewed too');
+    expect(await page.locator('#rn-checks [data-check]').evaluateAll((n) => n.filter((e) => (e as HTMLElement).dataset.ok === 'false').map((e) => (e as HTMLElement).dataset.check))).toEqual(['ats1-binding']);
   });
 
   test('the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight', async ({ page }) => {

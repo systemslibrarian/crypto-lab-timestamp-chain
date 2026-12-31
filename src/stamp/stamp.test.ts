@@ -78,6 +78,22 @@ describe('Linked log (Haber–Stornetta)', () => {
     expect(log[0].link).toBe(nodeSha(canonical({ index: 0, time: hour(9), docHash: sha256('x'), prev: '0'.repeat(64) })));
     expect(verifyEntry(log, [], 0).ok).toBe(false);
   });
+
+  it('the log check refuses an index outside the log, a publication beyond its end, and an entry dated after the publication covering it', () => {
+    const { log, pubs } = linkedLog('none');
+    for (const i of [-1, 8, 2.5]) expect(verifyEntry(log, pubs, i).rows).toEqual([{ index: i, ok: false, text: `entry ${i} is not in the log` }]);
+    // A truncated log: the 16:30 publication covers entry 7, which a five-entry copy does not have.
+    expect(verifyEntry(log.slice(0, 5), pubs, 4).rows).toEqual([{ index: 7, ok: false, text: 'the publication at 16:30 covers entry 7, which the log does not have' }]);
+    // An entry claiming a time after the publication that covers it (links rebuilt honestly around it).
+    const late = buildLog(log.map((e, k) => ({ time: k === 3 ? hour(13) : e.time, docHash: e.docHash })));
+    const pub = [{ afterIndex: 3, link: late[3].link, time: hour(12.5) }];
+    const v = verifyEntry(late, pub, 2);
+    expect(v.ok).toBe(false);
+    expect(v.rows.filter((r) => !r.ok).map((r) => r.text)).toEqual(['entry 3 is dated 13:00, after the publication at 12:30 that covers it']);
+    // An entry whose stored index is not its position.
+    const shifted = log.map((e) => (e.index === 2 ? { ...e, index: 5 } : e));
+    expect(verifyEntry(shifted, pubs, 2).rows[0].text).toBe('entry 2 carries index 5');
+  });
 });
 
 describe('Time-stamp tokens', () => {
@@ -133,6 +149,41 @@ describe('Evidence renewal (RFC 4998)', () => {
     expect(never.evidence.genuine.accepted).toBe(false);
     expect(never.evidence.genuine.reason).toBe('toy16 was already weak at 2036-01-01 (weak from 2032-01-01)');
     expect(never.naive.forged.accepted).toBe(true);
+  });
+
+  it('a timestamp-only renewal before the break keeps the token alive but not the document binding: both deeds refused', async () => {
+    const run = await renewal('timestamp-only');
+    expect(run.chain.map((a) => a.kind)).toEqual(['initial', 'timestamp-renewal']);
+    const binding = 'the document is bound only by toy16 at 2036-01-01, after it was declared weak (2032-01-01); a timestamp renewal does not rehash the document';
+    expect(run.evidence.genuine).toMatchObject({ accepted: false, reason: binding });
+    expect(run.evidence.forged).toMatchObject({ accepted: false, reason: binding });
+    // Every other check passes: the token chain itself is sound.
+    expect(run.evidence.genuine.rows.filter((r) => !r.ok).map((r) => r.key)).toEqual(['ats1-binding']);
+    // Checked before the break, the same record still holds.
+    const policy = { weakFrom: { toy16: RENEWAL.toyWeak }, keyValidUntil: run.keyValidUntil, keys: run.keys };
+    expect((await verifyEvidence(DEED, run.chain, policy, '2031-12-31T00:00:00Z')).accepted).toBe(true);
+  });
+
+  it('malformed records are refused with a reason before any coverage is computed, never with an exception', async () => {
+    const run = await renewal('on-time');
+    const policy = { weakFrom: { toy16: RENEWAL.toyWeak }, keyValidUntil: run.keyValidUntil, keys: run.keys };
+    const [initial, tree, stamp] = run.chain;
+    const retimed = (a: typeof tree, genTime: string) => ({ ...a, token: { ...a.token, tstInfo: { ...a.token.tstInfo, genTime } } });
+    const cases: [string, Parameters<typeof verifyEvidence>[1], string, string][] = [
+      ['empty', [], RENEWAL.verifyAt, 'the evidence record is empty'],
+      ['renewal first (no predecessor)', [stamp], RENEWAL.verifyAt, 'the first archive timestamp must be the initial one'],
+      ['two initial timestamps', [initial, initial, tree], RENEWAL.verifyAt, 'archive timestamp 2 is a second initial timestamp'],
+      ['out of order', [initial, stamp, tree], RENEWAL.verifyAt, 'archive timestamp 3 is not later than the one before it'],
+      ['dated after verification', [initial, tree, stamp], '2033-01-01T00:00:00Z', 'archive timestamp 3 is dated after the verification time'],
+      ['invalid date', [initial, retimed(tree, 'not a date'), stamp], RENEWAL.verifyAt, 'archive timestamp 2 has no valid genTime'],
+      ['invalid verification time', [initial, tree, stamp], 'soon', 'the verification time "soon" is not a date'],
+      ['unknown kind', [initial, { ...tree, kind: 'renewal' as never }], RENEWAL.verifyAt, 'archive timestamp 2 has an unknown kind'],
+    ];
+    for (const [name, chain, now, reason] of cases) {
+      const v = await verifyEvidence(DEED, chain, policy, now);
+      expect(v, name).toMatchObject({ accepted: false, reason });
+      expect(v.rows, name).toEqual([{ key: 'structure', ok: false, enforced: true, text: reason }]);
+    }
   });
 
   it('a record whose last timestamp outlives its TSA key is refused for the key, though every hash is sound', async () => {

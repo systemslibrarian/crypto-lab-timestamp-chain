@@ -643,3 +643,5 @@ fieldset.controls legend { padding: 0 .4rem; font-weight: 600; }
 .token-card dd code, .forgery-card dd code { overflow-wrap: anywhere; }
 .chart.timeline .band-weak { fill: color-mix(in srgb, var(--bad) 28%, transparent); }
 .chart.timeline .band-label { fill: var(--text); }
+.event-legend { list-style: none; padding: 0; margin: .75rem 0 0; max-width: 640px; }
+.event-legend li { margin: .3rem 0; line-height: 1.45; }

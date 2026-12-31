@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-31T16:00:37.026Z",
-  "baselineBundle": "856e38ee4604b276548313deda95c734",
+  "ranAt": "2026-12-31T16:21:01.366Z",
+  "baselineBundle": "269b56a810ee05f55f2145222f70da9c",
   "restoredBundleMatches": true,
-  "killed": 16,
-  "total": 16,
+  "killed": 20,
+  "total": 20,
   "records": [
     {
       "id": "M01",
@@ -25,7 +25,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:46:3 › displayed claims › the linked log: every link recomputed with node:crypto; each forgery caught by the check the page names (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:46:3 › displayed claims › the linked log: every link recomputed with node:crypto; each forgery caught by the check the page names (5.6s)"
     },
     {
       "id": "M03",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:95:3 › displayed claims › the token: signature, imprint and nonce re-verified with node:crypto for all five cases, and a live edit refused (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:95:3 › displayed claims › the token: signature, imprint and nonce re-verified with node:crypto for all five cases, and a live edit refused (5.6s)"
     },
     {
       "id": "M06",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › backdating: every backdated token is validly signed; none reaches the round root RFC 6962 hashing gives (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › backdating: every backdated token is validly signed; none reaches the round root RFC 6962 hashing gives (5.6s)"
     },
     {
       "id": "M07",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:161:3 › displayed claims › renewal: the Toy-16 second preimage is real, and the evidence rule decides each plan as RFC 4998 §5.3 does (6.1s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:164:3 › displayed claims › renewal: the Toy-16 second preimage is real, and the evidence rule decides each plan as RFC 4998 §5.3 does (6.3s)"
     },
     {
       "id": "M11",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:95:3 › displayed claims › the token: signature, imprint and nonce re-verified with node:crypto for all five cases, and a live edit refused (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:95:3 › displayed claims › the token: signature, imprint and nonce re-verified with node:crypto for all five cases, and a live edit refused (5.6s)"
     },
     {
       "id": "M15",
@@ -157,7 +157,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:207:3 › displayed claims › the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:227:3 › displayed claims › the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight (5.6s)"
     },
     {
       "id": "M16",
@@ -168,7 +168,51 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:207:3 › displayed claims › the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:227:3 › displayed claims › the negative claim: every check passes on a prediction stamped ten hours before kick-off, one of eight (5.6s)"
+    },
+    {
+      "id": "M17",
+      "what": "evidence lets a timestamp renewal stand in for rehashing the document (TC1)",
+      "file": "src/stamp/evidence.ts",
+      "owner": "npx vitest run -t \"a timestamp-only renewal before the break\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Evidence renewal (RFC 4998) > a timestamp-only renewal before the break keeps the token alive but not the document binding: both deeds refused"
+    },
+    {
+      "id": "M18",
+      "what": "malformed evidence records are not screened before coverage is computed (TC2)",
+      "file": "src/stamp/evidence.ts",
+      "owner": "npx vitest run -t \"malformed records are refused with a reason\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Evidence renewal (RFC 4998) > malformed records are refused with a reason before any coverage is computed, never with an exception"
+    },
+    {
+      "id": "M19",
+      "what": "the log check accepts an entry dated after the publication that covers it (TC4)",
+      "file": "src/stamp/linking.ts",
+      "owner": "npx vitest run -t \"the log check refuses an index outside the log\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Linked log (Haber–Stornetta) > the log check refuses an index outside the log, a publication beyond its end, and an entry dated after the publication covering it"
+    },
+    {
+      "id": "M20",
+      "what": "the log check stops silently at the end of a truncated log (TC4)",
+      "file": "src/stamp/linking.ts",
+      "owner": "npx vitest run -t \"the log check refuses an index outside the log\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/stamp/stamp.test.ts > Linked log (Haber–Stornetta) > the log check refuses an index outside the log, a publication beyond its end, and an entry dated after the publication covering it"
     },
     {
       "id": "M12",

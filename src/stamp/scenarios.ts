@@ -152,7 +152,7 @@ export const RENEWAL = {
 } as const;
 export const DEED = 'Deed: plot 17 passes from Carol to Dan on 1 March 2027.';
 export const FORGED_PREFIX = 'Deed: plot 17 passes from Carol to Mallory on 1 March 2027.';
-export type RenewalPlan = 'on-time' | 'late' | 'never';
+export type RenewalPlan = 'on-time' | 'timestamp-only' | 'late' | 'never';
 
 export interface RenewalRun {
   readonly chain: Chain;
@@ -176,7 +176,10 @@ export async function renewal(plan: RenewalPlan): Promise<RenewalRun> {
   const tsa1 = await Tsa.create('tsa-1.example');
   const tsa2 = await Tsa.create('tsa-2.example');
   let chain = await stampInitial(tsa1, DEED, 'toy16', RENEWAL.stamped);
-  if (plan !== 'never') {
+  if (plan === 'timestamp-only') {
+    // On time, but the wrong renewal: it re-signs the 2027 token without rehashing the deed.
+    chain = await renewTimestamp(tsa2, chain, RENEWAL.onTime);
+  } else if (plan !== 'never') {
     chain = await renewHashTree(tsa1, DEED, chain, plan === 'on-time' ? RENEWAL.onTime : RENEWAL.late);
     chain = await renewTimestamp(tsa2, chain, RENEWAL.timestampRenewal);
   }
